@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        module: [queens-attack, dijkstra-shortest-path]
+        module: [queens-attack, dijkstra-shortest-path, number-of-islands]
 
     steps:
     - uses: actions/checkout@v4

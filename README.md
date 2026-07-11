@@ -13,6 +13,7 @@ A growing collection of classic algorithms and DSA challenges, each self-contain
 |---|---|---|---|
 | [`queens-attack`](./queens-attack) | Count squares a queen can attack on an n×n board with k obstacles, in 8 directions | O(k) | 100% coverage |
 | [`dijkstra-shortest-path`](./dijkstra-shortest-path) | Single-source shortest path on a weighted directed graph | O((V+E) log V) | 100% coverage |
+| [`number-of-islands`](./number-of-islands) | Count connected land regions in a 2D grid via flood-fill | O(rows × cols) | 100% coverage |
 
 Each module has its own `README.md` with build/run instructions — `cd <module> && mvn clean install`.
 
