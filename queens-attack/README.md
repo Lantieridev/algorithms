@@ -21,6 +21,25 @@ Welcome to **Queen's Attack Engine**, a technical showcase of algorithmic effici
 
 ---
 
+## 🧭 Algorithm Flow
+
+```mermaid
+flowchart TD
+    Start(["attackingSquares(n, queenPos, obstacles)"]) --> Dirs["For each of the 8 directions"]
+    Dirs --> Scan["Step outward one square at a time"]
+    Scan --> Bound{"Off the board?"}
+    Bound -->|Yes| NextDir["Move to next direction"]
+    Bound -->|No| Obs{"Obstacle in this square?"}
+    Obs -->|Yes| NextDir
+    Obs -->|No| Count["Count square as attackable"]
+    Count --> Scan
+    NextDir --> More{"More directions left?"}
+    More -->|Yes| Dirs
+    More -->|No| Done(["Return total count"])
+```
+
+Cada obstáculo detiene el escaneo en esa dirección apenas se lo encuentra — por eso el costo depende de `k` (obstáculos), no del tamaño del tablero: O(k), no O(n).
+
 ## 🛠️ Tech Stack
 
 *   **Java 21**: Modern language features and optimal performance.

@@ -13,6 +13,22 @@
 - `Dijkstra.shortestDistances(graph, source)`: distance from `source` to every reachable node (unreachable nodes map to `Dijkstra.UNREACHABLE`).
 - `Dijkstra.shortestPath(graph, source, target)`: the actual node-by-node path, not just the distance.
 
+## Algorithm Flow
+
+```mermaid
+flowchart TD
+    Start(["shortestDistances(graph, source)"]) --> Init["dist(source) = 0\ndist(others) = UNREACHABLE"]
+    Init --> Push["Push source into priority queue"]
+    Push --> Loop{"Queue empty?"}
+    Loop -->|No| Pop["Poll node u with smallest dist"]
+    Pop --> Stale{"u already finalized?"}
+    Stale -->|Yes, stale entry| Loop
+    Stale -->|No| Relax["For each edge u→v:\nrelax if dist(u) + weight < dist(v)"]
+    Relax --> PushV["Push improved v into queue"]
+    PushV --> Loop
+    Loop -->|Yes| Done(["Return distance map"])
+```
+
 ## Complexity
 
 O((V + E) log V) — each node is polled from the priority queue once, and each edge triggers at most one relaxation + one queue insertion.
