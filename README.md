@@ -1,9 +1,20 @@
-# 📐 Algorithms
+<p align="center">
+  <img src="docs/images/cover.png" alt="Algorithms: a chessboard showing the attacks of a queen" width="100%">
+</p>
 
-![Java](https://img.shields.io/badge/Java-21-orange?style=for-the-badge&logo=openjdk)
-![Maven](https://img.shields.io/badge/Maven-3.9-blue?style=for-the-badge&logo=apache-maven)
-![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
-![Build](https://img.shields.io/github/actions/workflow/status/Lantieridev/algorithms/ci.yml?style=for-the-badge)
+<p align="center">
+  <img src="https://img.shields.io/badge/Java-21-orange?style=flat-square&labelColor=ece6d6&logo=openjdk" alt="Java">
+  <img src="https://img.shields.io/badge/Maven-3.9-blue?style=flat-square&labelColor=ece6d6&logo=apache-maven" alt="Maven">
+  <img src="https://img.shields.io/badge/License-MIT-green?style=flat-square&labelColor=ece6d6" alt="License">
+  <img src="https://img.shields.io/github/actions/workflow/status/Lantieridev/algorithms/ci.yml?style=flat-square&labelColor=ece6d6" alt="Build">
+</p>
+
+<p align="center">
+  <a href="#modules">Modules</a> ·
+  <a href="#why-this-repo-exists">Why this repo exists</a>
+</p>
+
+---
 
 A growing collection of classic algorithms and DSA challenges, each self-contained with its own build, tests, and **100% line + branch coverage enforced in CI** (JaCoCo `check` bound to `mvn verify` — a coverage regression fails the build, not just gets reported).
 
