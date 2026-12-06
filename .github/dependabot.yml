@@ -1,0 +1,27 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 3
+  - package-ecosystem: maven
+    directory: "/queens-attack"
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 3
+  - package-ecosystem: maven
+    directory: "/dijkstra-shortest-path"
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 3
+  - package-ecosystem: maven
+    directory: "/number-of-islands"
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 3
+  - package-ecosystem: maven
+    directory: "/max-score-window"
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 3
