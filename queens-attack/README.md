@@ -3,7 +3,7 @@
 ![Java](https://img.shields.io/badge/Java-21-orange?style=for-the-badge&logo=openjdk)
 ![Maven](https://img.shields.io/badge/Maven-3.9-blue?style=for-the-badge&logo=apache-maven)
 ![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
-![Build](https://img.shields.io/github/actions/workflow/status/Lantieridev/queens-attack-engine/maven-ci.yml?style=for-the-badge)
+![Build](https://img.shields.io/github/actions/workflow/status/Lantieridev/algorithms/ci.yml?style=for-the-badge)
 
 > [!IMPORTANT]
 > **High-Performance Algorithm:** A sophisticated implementation of the Queen's Attack II logical challenge, optimized for O(k) time complexity and featuring a premium terminal interface.
@@ -25,20 +25,17 @@ Welcome to **Queen's Attack Engine**, a technical showcase of algorithmic effici
 
 ```mermaid
 flowchart TD
-    Start(["attackingSquares(n, queenPos, obstacles)"]) --> Dirs["For each of the 8 directions"]
-    Dirs --> Scan["Step outward one square at a time"]
-    Scan --> Bound{"Off the board?"}
-    Bound -->|Yes| NextDir["Move to next direction"]
-    Bound -->|No| Obs{"Obstacle in this square?"}
-    Obs -->|Yes| NextDir
-    Obs -->|No| Count["Count square as attackable"]
-    Count --> Scan
-    NextDir --> More{"More directions left?"}
-    More -->|Yes| Dirs
-    More -->|No| Done(["Return total count"])
+    Start(["queensAttack(n, k, r_q, c_q, obstacles)"]) --> Init["Initialize 8 directional distances to board edges"]
+    Init --> Loop{"More obstacles in list?"}
+    Loop -->|Yes| Check["Check if obstacle is aligned on any of the 8 rays"]
+    Check -->|Aligned| Clamp["Clamp that ray's distance to min(current, dist - 1)"]
+    Check -->|Not aligned| Loop
+    Clamp --> Loop
+    Loop -->|No| Sum["Sum the 8 directional distances"]
+    Sum --> Done(["Return total attackable squares"])
 ```
 
-Cada obstáculo detiene el escaneo en esa dirección apenas se lo encuentra — por eso el costo depende de `k` (obstáculos), no del tamaño del tablero: O(k), no O(n).
+Each of the 8 directional distances starts as the exact distance from the queen to the board edge. Iterating through the obstacle list once clamps each ray to the nearest blocking obstacle, achieving **O(k)** time complexity independent of board size `n`.
 
 ## 🛠️ Tech Stack
 
