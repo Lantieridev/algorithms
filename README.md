@@ -20,12 +20,24 @@ A growing collection of classic algorithms and DSA challenges, each self-contain
 
 ## Modules
 
-| Algorithm | What it solves | Complexity | Tests |
-|---|---|---|---|
-| [`queens-attack`](./queens-attack) | Count squares a queen can attack on an n×n board with k obstacles, in 8 directions | O(k) | 100% coverage |
-| [`dijkstra-shortest-path`](./dijkstra-shortest-path) | Single-source shortest path on a weighted directed graph | O((V+E) log V) | 100% coverage |
-| [`number-of-islands`](./number-of-islands) | Count connected land regions in a 2D grid via flood-fill | O(rows × cols) | 100% coverage |
-| [`max-score-window`](./max-score-window) | Find the max-scoring contiguous window under ordering/rotation/weight constraints | O(n) | 100% coverage |
+### Graphs & Grids
+
+| Algorithm | Pattern | What it solves | Complexity | Tests |
+|---|---|---|---|---|
+| [`dijkstra-shortest-path`](./dijkstra-shortest-path) | Shortest Path / Priority Queue | Single-source shortest path on a weighted directed graph | O((V+E) log V) | 100% coverage |
+| [`number-of-islands`](./number-of-islands) | Flood-Fill / DFS | Count connected land regions in a 2D grid via flood-fill | O(rows × cols) | 100% coverage |
+
+### Sliding Window & Arrays
+
+| Algorithm | Pattern | What it solves | Complexity | Tests |
+|---|---|---|---|---|
+| [`max-score-window`](./max-score-window) | Sliding Window | Find the max-scoring contiguous window under ordering/rotation/weight constraints | O(n) | 100% coverage |
+
+### Geometry & Ray Casting
+
+| Algorithm | Pattern | What it solves | Complexity | Tests |
+|---|---|---|---|---|
+| [`queens-attack`](./queens-attack) | Ray Clamping | Count squares a queen can attack on an n×n board with k obstacles, in 8 directions | O(k) | 100% coverage |
 
 Each module has its own `README.md` with build/run instructions — `cd <module> && mvn clean install`.
 
