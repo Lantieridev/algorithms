@@ -1,4 +1,4 @@
-package ar.edu.utn.frc.tup.piii;
+package ar.edu.utn.frc.tup.algorithms.queens;
 
 public final class ConsoleHelper {
 

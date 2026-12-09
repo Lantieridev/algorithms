@@ -1,4 +1,4 @@
-package ar.edu.utn.frc.tup.piii;
+package ar.edu.utn.frc.tup.algorithms.queens;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
