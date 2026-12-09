@@ -41,9 +41,9 @@ public class Dijkstra {
             // enqueued after being assigned one (see the two queue.add(...) below).
             int currentDistance = distances.get(current);
             for (Graph.Edge edge : graph.neighborsOf(current)) {
-                int candidate = currentDistance + edge.weight();
+                long candidate = (long) currentDistance + edge.weight();
                 if (candidate < distances.get(edge.to())) {
-                    distances.put(edge.to(), candidate);
+                    distances.put(edge.to(), (int) candidate);
                     queue.add(edge.to());
                 }
             }
@@ -85,9 +85,9 @@ public class Dijkstra {
             // enqueued after being assigned one (see the two queue.add(...) below).
             int currentDistance = distances.get(current);
             for (Graph.Edge edge : graph.neighborsOf(current)) {
-                int candidate = currentDistance + edge.weight();
+                long candidate = (long) currentDistance + edge.weight();
                 if (candidate < distances.get(edge.to())) {
-                    distances.put(edge.to(), candidate);
+                    distances.put(edge.to(), (int) candidate);
                     previous.put(edge.to(), current);
                     queue.add(edge.to());
                 }
