@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        module: [queens-attack, dijkstra-shortest-path, number-of-islands, max-score-window]
+        module: [queens-attack, dijkstra-shortest-path, number-of-islands, max-score-window, knapsack-01, kruskal-mst, lowest-common-ancestor]
 
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -27,3 +27,11 @@ jobs:
     - name: Build, test, and verify coverage (${{ matrix.module }})
       working-directory: ${{ matrix.module }}
       run: mvn -B verify
+
+  secrets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Scan tracked files for secrets
+        run: sh .githooks/secrets.sh
